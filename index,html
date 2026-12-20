@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vyapar Voice &mdash; Your Business, Your Voice</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+ 
+<header class="topbar">
+<div class="brand">
+<div class="logo">वि</div>
+<div>
+<h1>Vyapar Voice</h1>
+<p>Your Business, Your Voice</p>
+</div>
+</div>
+<div class="top-actions">
+<button id="simulateBtn" class="btn ghost">Simulate New Order</button>
+<button id="notifBtn" class="btn bell" title="Notifications">
+<span class="bell-ico">&#128276;</span>
+<span id="notifBadge" class="badge">0</span>
+</button>
+</div>
+</header>
+ 
+<main class="layout">
+ 
+<!-- ---------------------------------------------------- assistant -->
+<section class="card assistant">
+<h2>Voice Assistant</h2>
+<p class="hint">Tap the mic and speak, or type a command.</p>
+ 
+<div class="mic-wrap">
+<button id="micBtn" class="mic" title="Speak">
+<span class="mic-ico">&#127908;</span>
+</button>
+<div id="micStatus" class="mic-status">Tap to speak</div>
+</div>
+ 
+<form id="cmdForm" class="cmd-row">
+<input id="cmdInput" type="text" placeholder="e.g. Add 5 units of rice to inventory" autocomplete="off" />
+<button type="submit" class="btn primary">Send</button>
+</form>
+ 
+<div class="chips">
+<button class="chip" data-cmd="Add 5 units of rice to inventory">+ rice to stock</button>
+<button class="chip" data-cmd="Show today's sales">today's sales</button>
+<button class="chip" data-cmd="Remind me to pay the supplier tomorrow">set reminder</button>
+<button class="chip" data-cmd="Show business report">business report</button>
+</div>
+ 
+<div id="chat" class="chat">
+<div class="bubble bot">Namaste! I am Vyapar Voice. How can I help you today?</div>
+</div>
+</section>
+ 
+<!-- ---------------------------------------------------- stats -->
+<section class="stats">
+<div class="card stat">
+<span class="stat-label">Today's Sales</span>
+<span class="stat-value" id="statSales">&#8377;0</span>
+<span class="stat-sub" id="statSalesCount">0 bills</span>
+</div>
+<div class="card stat">
+<span class="stat-label">Inventory Items</span>
+<span class="stat-value" id="statItems">0</span>
+<span class="stat-sub" id="statUnits">0 units</span>
+</div>
+<div class="card stat">
+<span class="stat-label">Pending Reminders</span>
+<span class="stat-value" id="statReminders">0</span>
+</div>
+<div class="card stat">
+<span class="stat-label">New Orders</span>
+<span class="stat-value" id="statOrders">0</span>
+</div>
+<div class="card stat">
+<span class="stat-label">Customers</span>
+<span class="stat-value" id="statCustomers">0</span>
+</div>
+<div class="card stat">
+<span class="stat-label">Today's Expenses</span>
+<span class="stat-value" id="statExpenses">&#8377;0</span>
+</div>
+</section>
+ 
+<!-- ---------------------------------------------------- data -->
+<section class="card data">
+<div class="tabs">
+<button class="tab active" data-tab="inventory">Inventory</button>
+<button class="tab" data-tab="sales">Sales</button>
+<button class="tab" data-tab="orders">Orders</button>
+<button class="tab" data-tab="reminders">Reminders</button>
+<button class="tab" data-tab="customers">Customers</button>
+</div>
+<div class="tab-body">
+<table id="dataTable">
+<thead id="dataHead"></thead>
+<tbody id="dataBody"></tbody>
+</table>
+</div>
+</section>
+ 
+</main>
+ 
+<div id="toasts" class="toasts"></div>
+ 
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
