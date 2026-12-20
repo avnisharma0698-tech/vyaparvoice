@@ -1,1 +1,1 @@
-# vyaparvoice
+Flask>=3.0
